@@ -438,9 +438,16 @@
       </label>
       <label class="check" style="align-items:center"><span data-i18n="advanced.speed">Upload speed</span>
         <select id="baud">
-          <option value="921600" selected data-i18n="baud.fast">921600 (fast)</option>
+          <option value="2000000" data-i18n="baud.ultra">2000000 (ultra fast, short cable)</option>
+          <option value="1500000">1500000</option>
+          <option value="921600" selected data-i18n="baud.fast">921600 (fast, default)</option>
           <option value="460800">460800</option>
+          <option value="230400">230400</option>
           <option value="115200" data-i18n="baud.slow">115200 (slow, most compatible)</option>
+          <option value="57600" data-i18n="baud.slower">57600 (very slow, fallback)</option>
+          <option value="38400">38400</option>
+          <option value="19200">19200</option>
+          <option value="9600" data-i18n="baud.extreme">9600 (extremely slow, manual only)</option>
         </select>
       </label>
     </details>
@@ -1253,9 +1260,13 @@ async function connectEsp(say, baud) {
 // Errors of a link that loses data (as opposed to a missing or wrong device).
 const serialGlitch = (e) => /stream stopped|noise|corrupt|timed? ?out|invalid head|unexpected (packet|response)|checksum|md5 of file does not match/i.test(errText(e));
 // The chosen speed and the slower ones offered in Advanced options.
+// Automatic fallback stops at 57600 so normal users are never trapped in
+// multi-hour 38400/19200/9600 retries; ultra-low speeds still run when chosen manually.
+const AUTO_FALLBACK_MIN_BAUD = 57600;
 function slowerBauds(chosen) {
   const all = Array.from($("baud").options).map((o) => parseInt(o.value, 10)).sort((a, b) => b - a);
-  return all.filter((b) => b <= chosen);
+  if (chosen < AUTO_FALLBACK_MIN_BAUD) return [chosen];
+  return all.filter((b) => b <= chosen && b >= AUTO_FALLBACK_MIN_BAUD);
 }
 // A speed that worked after a slower retry is kept for next time.
 function rememberBaud(baud) {
