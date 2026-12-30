@@ -12,7 +12,7 @@ For further reading and troubleshooting, refer to the [knowledge database](https
 Coglet Firmware Updater: https://will-cogley.github.io/Coglet/
 
 # Parts List
-All components needed to build a Coglet can now be purchased through [NMRobots.com!](https://nmrobots.com/collections/coglet)
+All components needed to build a Coglet can now be purchased through [NMRobots.com!](https://nmrobots.com/collections/coglet?utm_source=github&utm_medium=referral&utm_campaign=coglet_repository)
 - CogNog PCB - See project files
 - [Grove Vision AI V2 plus camera and adaptor](https://nmrobots.com/products/grove-vision-ai-module-v2-hd-camera-adaptor-15-pin-flex-cable)
 - [Microphone](https://www.amazon.co.uk/EC-Buying-INMP441-Omnidirectional-Microphone/dp/B0C1C64R8S/ref=sr_1_24?crid=QYJZSFNCQO8X&dib=eyJ2IjoiMSJ9.lZlZ1cPnrTgMcv-W-gCN1fLz9EHti-quOgiDx0rtgG0M9T7hHUXFiX9OIZak1dpRXu---l3GiSeW8R92Z_h_xxpwWeot2r3mSNT7EdTnE8b72qqrtV5jpGvTfk94t-D-bhzV9SKtaXPmQh1oV27CHmToelQJInbJ8K1nIVu62k7QtNYLLVGJzOr-KHE9oqe8AwE7JJfAy0MUWYFivl2qMgDdEnIWL8ARlwTEV-TnNDOQzvP9WgYwM82FW8ZkRyjkoJeUmunKjfBcSE-evoIkI6TtszoGN2k4I_8tNI02TN4.wUYZ98wtWVpGQZSIVSkuclgJsP47m4mCmyZ86vnJiZk&dib_tag=se&keywords=esp+microphone&qid=1773668375&sprefix=espmicrophone%2Caps%2C317&sr=8-24)
